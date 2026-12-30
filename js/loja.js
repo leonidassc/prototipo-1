@@ -52,23 +52,24 @@ function vantagens() {
   const l = E.loja;
   return `<ul class="vantagens">${[l.freteGratis && ['caixa', 'Frete grátis', `nas compras acima de ${reais(l.freteGratis)}`], l.pix && ['pix', `${l.pix}% off no Pix`, 'desconto nos produtos'], l.parcelas > 1 && ['cartao', `Até ${l.parcelas}x sem juros`, 'no cartão'], ['loja', 'Retire na loja', `de graça, em ${esc(l.cidade)}`]].filter(Boolean).map(([i, t, x]) => `<li>${icone(i, 26)}<span><strong>${t}</strong>${x}</span></li>`).join('')}</ul>`;
 }
+const atalho = ([nome, foto, qs]) => `<li><a href="#/produtos?${qs}"><span class="com-foto"><img class="foto" src="${foto}" alt=""></span>${nome}</a></li>`;
 function telaHome() {
-  const com = vitrine().filter(livreTotal), of = com.filter(p => p.off).sort((a, b) => b.off - a.off), dest = com.filter(p => p.destaque);
+  const com = vitrine().filter(livreTotal), of = com.filter(p => p.off).sort((a, b) => b.off - a.off), dest = com.filter(p => p.destaque), dez = com.filter(p => menorPreco(p) === 1000);
   const cores = [['rosa', AZUL], ['azul', ROSA], ['preto', AZUL], ['claro', ROSA]];
   return { titulo: 'Maquiagem e cosméticos', html: `
   <section class="fachada" aria-label="Fachada da loja"><div class="parede"><div class="larg frente">
-    <div class="letreiro"><img class="placa" src="img/logo.png" alt="Logo da Cheguei!: silhueta rosa passando batom" width="400" height="400"><div><h1>Cheguei!</h1><p>Beleza de Monte Azul Paulista, na sua casa.</p></div>${of.length ? `<a class="btn branco" href="#/produtos?oferta=1&ordem=desconto">Ver ofertas com até ${of[0].off}% off</a>` : ''}</div>
+    <div class="letreiro"><img class="placa" src="img/logo.png" alt="Logo da Cheguei!: silhueta rosa passando batom" width="400" height="400"><div><h1>Cheguei!</h1><p>Beleza de Monte Azul Paulista, na sua casa.</p></div>${dez.length ? '<a class="btn branco" href="#/produtos?preco=10">Produtos selecionados por R$ 10</a>' : ''}</div>
     <ul class="vidro" aria-label="Produtos na vitrine">${dest.slice(0, 4).map(p => `<li><a href="#/produto/${p.id}" aria-label="${esc(p.nome)}, ${reais(menorPreco(p))}">${figura(p)}<span>${reais(menorPreco(p))}</span></a></li>`).join('')}</ul>
     <a class="porta" href="#/produtos"><span class="prateleiras" aria-hidden="true">${[0, 1, 2, 3, 1, 0].map(n => `<i style="background:${[ROSA, AZUL, '#FFE3F1', '#fff'][n]}"></i>`).join('')}</span><strong>Entrar na loja</strong></a>
   </div></div><div class="calcada"></div></section>
   <div class="larg">${vantagens()}</div>
-  <nav class="larg faixa" aria-label="Departamentos"><ul class="cats">${E.categorias.filter(c => c.ativa).map((c, i) => { const [f, cor] = cores[i % 4]; return `<li><a href="#/produtos?cat=${esc(c.id)}"><span class="${f}">${figura({ forma: c.forma, cor, apoio: f === 'preto' ? ROSA : PRETO })}</span>${esc(c.nome)}</a></li>`; }).join('')}</ul></nav>
-  <div class="fundo-azul">${trilho('ofertas', 'Ofertas', of, '#/produtos?oferta=1')}</div>
+  <nav class="larg faixa" aria-label="Departamentos"><ul class="cats">${ATALHOS.slice(0, 1).map(atalho).join('')}${E.categorias.filter(c => c.ativa).map((c, i) => { const [f, cor] = cores[i % 4]; return `<li><a href="#/produtos?cat=${esc(c.id)}"><span class="${c.foto ? 'com-foto' : f}">${figura({ foto: c.foto, forma: c.forma, cor, apoio: f === 'preto' ? ROSA : PRETO })}</span>${esc(c.nome)}</a></li>`; }).join('')}${ATALHOS.slice(1).map(atalho).join('')}</ul></nav>
+  <div class="fundo-azul">${trilho('ofertas', 'Ofertas', [...of, ...dez.filter(p => !p.off)], '#/produtos?oferta=1')}</div>
   ${trilho('vistos', 'Você viu por último', recentes())}
   <section class="larg faixa"><div class="linha"><h2 class="titulo">Destaques</h2><a class="link" href="#/produtos">Ver os ${vitrine().length} produtos</a></div>${grade([...dest, ...com.filter(p => !p.destaque)].slice(0, 12))}</section>
   ${trilho('novos', 'Acabou de chegar', com.filter(p => p.novo), '#/produtos?ordem=novidades')}
-  ${trilho('ate30', 'Mimos até R$ 30', com.filter(p => menorPreco(p) <= 3000).sort((a, b) => menorPreco(a) - menorPreco(b)), '#/produtos?preco=1')}
-  <section class="sobre"><div class="larg"><img src="img/logo.png" alt="" width="400" height="400"><div><h2 class="titulo">É só procurar a parede rosa</h2>
+  ${trilho('ate30', 'Mimos até R$ 30', com.filter(p => menorPreco(p) <= 3000 && menorPreco(p) !== 1000).sort((a, b) => menorPreco(a) - menorPreco(b)), '#/produtos?preco=1')}
+  <section class="sobre"><div class="larg"><img src="img/loja/fachada.jpg" alt="Fachada rosa da Cheguei!, com o logo e a vitrine" width="900" height="900"><div><h2 class="titulo">É só procurar a parede rosa</h2>
     <p>A Cheguei! fica na ${esc(E.loja.rua)}, em ${esc(E.loja.cidade)}. ${esc(E.loja.sobre)}</p></div><a class="btn escuro" href="#/contato">Como chegar</a></div></section>` };
 }
 
@@ -78,7 +79,7 @@ function resultados(q) {
   return l.length ? grade(l, 'h2') : vazio('Não achamos nada assim', 'Tente outra palavra ou tire algum filtro.', '#/produtos', 'Ver tudo') + trilho('dica', 'Talvez você goste', vitrine().filter(p => p.destaque && livreTotal(p)));
 }
 const contagem = q => { const n = buscar(q).length; return n === 1 ? '1 produto' : n + ' produtos'; };
-const tituloCatalogo = q => q.busca ? `Resultados para "${q.busca}"` : categoria(q.cat)?.nome || (q.oferta ? 'Ofertas' : 'Todos os produtos');
+const tituloCatalogo = q => q.busca ? `Resultados para "${q.busca}"` : categoria(q.cat)?.nome || (q.preco === '10' ? 'Tudo por R$ 10' : q.oferta ? 'Ofertas' : 'Todos os produtos');
 function telaCatalogo(_, q) {
   const radio = (nome, itens, atual) => itens.map(([v, t, n]) => `<label class="op"><input type="radio" name="${nome}" value="${esc(v)}" ${(atual || '') === v ? 'checked' : ''}><span>${esc(t)}</span>${n == null ? '' : `<small>${n}</small>`}</label>`).join('');
   return { titulo: tituloCatalogo(q), html: `<div class="larg pagina catalogo">
@@ -109,7 +110,7 @@ function telaProduto(id) {
   <article class="detalhe">
     <div class="galeria">${vistas.length > 1 ? `<div class="minis">${vistas.map((x, i) => `<button data-a="vista" data-v="${i}" aria-pressed="${i === escolha.vista}" aria-label="Ver imagem ${i + 1} de 3">${figura(p, { tom: v.tom, vista: x })}</button>`).join('')}</div>` : ''}<div class="quadro grande ${fundo(p)}"><div class="arte" id="arte">${figura(p, { tom: v.tom, vista: vistas[escolha.vista] || 'frente', alt: 'Imagem de ' + p.nome })}</div></div></div>
     <div class="info">${p.novo ? '<span class="etiqueta">Novo</span>' : ''}<h1>${esc(p.nome)}</h1>
-      <div class="valor">${precoHTML(p, c, v.preco)}</div>${E.loja.pix ? `<p class="pix"><strong>${reais(noPix(c))} no Pix</strong> (${E.loja.pix}% off)</p>` : ''}${parcelado(c) ? `<p>ou ${parcelado(c)}</p>` : ''}
+      <div class="valor">${precoHTML(p, c, v.preco)}</div>${E.loja.pix ? `<p class="pix"><strong>${reais(noPix(c))} no Pix</strong> (${E.loja.pix}% off)</p>` : ''}${parcelado(c) ? `<p>ou ${parcelado(c)}</p>` : ''}${p.exemplo ? '<p class="nota">Preço de exemplo, a confirmar com a loja.</p>' : ''}
       <fieldset class="opcoes"><legend>${esc(p.rotulo)}: <strong>${esc(v.nome)}</strong></legend>${p.vars.map(x => `<label class="${livre(x) ? '' : 'acabou'}"><input type="radio" name="var" data-m="var" value="${x.id}" ${x.id === v.id ? 'checked' : ''}><span>${x.tom ? `<i style="background:${esc(x.tom)}"></i>` : ''}${esc(x.nome)}${livre(x) ? '' : '<b class="so-leitor"> esgotado</b>'}</span></label>`).join('')}</fieldset>
       <h2>O que você precisa saber</h2><ul class="pontos">${p.detalhes.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p>${esc(p.desc)}</p></div>
     <div class="caixa-compra">
@@ -137,7 +138,7 @@ function progresso(sub) {
   return `<div class="progresso"><p>${falta > 0 ? `Faltam <strong>${reais(falta)}</strong> para o frete grátis` : '<strong>Você ganhou frete grátis</strong> na entrega econômica'}</p><div aria-hidden="true"><i style="width:${Math.min(100, sub / alvo * 100)}%"></i></div></div>`;
 }
 const complete = () => { const l = sugestoes(); return l.length ? `<section class="complete"><h3>Aproveite e leve</h3><ul>${l.map(p => `<li><a href="#/produto/${p.id}"><span class="quadro ${fundo(p)}"><span class="arte">${figura(p)}</span></span><span>${esc(p.nome)}<strong>${reais(menorPreco(p))}</strong></span></a><button class="btn claro mini" data-a="rapido" data-id="${p.id}" aria-label="Adicionar ${esc(p.nome)}">Adicionar</button></li>`).join('')}</ul></section>` : ''; };
-const sacolaVazia = () => vazio('Sua sacola está vazia', 'Que tal começar por um batom?', '#/produtos', 'Ver produtos');
+const sacolaVazia = () => vazio('Sua sacola está vazia', 'Que tal começar por um blush?', '#/produtos', 'Ver produtos');
 function gavetaSacola() {
   const s = verSacola();
   return `<header><h2>Sua sacola${s.qtd ? ` (${s.qtd})` : ''}</h2><button class="redondo" data-a="fechar" aria-label="Fechar sacola">${icone('fechar')}</button></header><div class="corpo">${s.itens.length ? progresso(s.sub) + itensSacola(s) + complete() : sacolaVazia()}</div>
@@ -228,6 +229,6 @@ function telaPedido(cod) {
 const texto = (t, corpo, exemplo = true) => ({ titulo: t, html: `<div class="larg pagina estreita texto"><h1 class="titulo">${t}</h1>${exemplo ? '<p><span class="etiqueta">Texto de exemplo</span> A dona precisa revisar antes de publicar a loja de verdade.</p>' : ''}${corpo}</div>` });
 const telaTrocas = () => texto('Trocas e devoluções', '<h2>Mudou de ideia?</h2><p>Em compras pela internet, você pode desistir em até 7 dias depois de receber o produto.</p><h2>Chegou com defeito</h2><p>Fale com a gente e informe o código do pedido. Combinamos a troca ou a devolução do valor.</p><h2>Como o produto deve voltar</h2><p>Sem uso, com a embalagem e os acessórios.</p>');
 const telaPrivacidade = () => texto('Privacidade', '<h2>O que pedimos</h2><p>Nome, e-mail, telefone e endereço, só para entregar o pedido e avisar sobre ele.</p><h2>Dados do cartão</h2><p>Ficam com o site de pagamento. A loja não tem acesso.</p><h2>Neste protótipo</h2><p>Tudo o que você digita fica só neste navegador e some ao usar "Reiniciar demonstração".</p>');
-const telaContato = () => { const l = E.loja; return texto('Vem ver de perto', `<h2>Na loja</h2><p>${esc(l.rua)}, ${esc(l.cidade)}, ${esc(l.uf)}<br>${esc(l.horario)}</p><p><a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.rua}, ${l.cidade} ${l.uf}`)}">Abrir no mapa</a></p><h2>Telefone</h2><p><a href="tel:+55${digitos(l.telefone)}">${esc(l.telefone)}</a></p><h2>Instagram</h2><p>${linkInsta()}</p>`, false); };
+const telaContato = () => { const l = E.loja; return texto('Vem ver de perto', `<img class="fachada-foto" src="img/loja/fachada.jpg" alt="Fachada rosa da Cheguei!" width="900" height="900"><h2>Na loja</h2><p>${esc(l.rua)}, ${esc(l.cidade)}, ${esc(l.uf)}<br>${esc(l.horario)}</p><p><a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.rua}, ${l.cidade} ${l.uf}`)}">Abrir no mapa</a></p><h2>Telefone</h2><p><a href="tel:+55${digitos(l.telefone)}">${esc(l.telefone)}</a></p><h2>Instagram</h2><p>${linkInsta()}</p>`, false); };
 const linkInsta = () => `<a target="_blank" rel="noreferrer" href="https://www.instagram.com/${encodeURIComponent(E.loja.instagram.replace('@', ''))}/">${esc(E.loja.instagram)}</a>`;
 const telaNada = () => texto('Não achamos esta página', '<p>O endereço pode estar errado, ou o produto saiu da loja.</p><p><a class="btn" href="#/produtos">Ver produtos</a></p>', false);

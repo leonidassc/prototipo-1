@@ -1,4 +1,5 @@
-// Dados de exemplo e ilustrações. Tudo aqui é inventado.
+// Catálogo montado com o que aparece no Instagram @cheguei.loja, mais ilustrações.
+// Clientes, pedidos, estoque e a maioria dos preços são inventados (marca X = preço visto no Instagram).
 const ROSA = '#F0288C', AZUL = '#5BC4F0', PRETO = '#1A1A1A';
 
 /* ---------- Ilustrações (c = cor principal, a = cor de apoio) ---------- */
@@ -23,8 +24,14 @@ const FORMAS = {
   necessaire: (c, a) => `<path d="M46 70h108c18 0 26 22 26 58 0 34-10 50-28 50H48c-18 0-28-16-28-50 0-36 8-58 26-58z" fill="${c}"/><path d="M40 74c10-26 110-26 120 0" fill="none" stroke="${PRETO}" stroke-width="9" stroke-linecap="round"/><path d="M154 78l14 26" stroke="${a}" stroke-width="9" stroke-linecap="round"/>${[[58, 112], [100, 108], [142, 126], [78, 146], [120, 152], [44, 148]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#fff"/>`).join('')}`,
   presilha: (c, a) => `<circle cx="100" cy="84" r="17" fill="${a}"/><path d="M94 74C84 38 42 34 26 62c-10 18-6 40 0 60 4 8 12 6 12-2 0-12 4-18 10-18-2 14 0 26 4 38 4 8 12 6 12-2 0-14 4-24 10-26 0 14 2 24 6 32 4 6 12 4 12-4z" fill="${c}"/><path d="M106 74c10-36 52-40 68-12 10 18 6 40 0 60-4 8-12 6-12-2 0-12-4-18-10-18 2 14 0 26-4 38-4 8-12 6-12-2 0-14-4-24-10-26 0 14-2 24-6 32-4 6-12 4-12-4z" fill="${c}"/>`,
   espelho: (c, a) => `<circle cx="76" cy="70" r="52" fill="${c}"/><circle cx="76" cy="70" r="40" fill="#DDF3FC"/><path d="M48 84l40-48 14 10-40 48z" fill="#fff"/><circle cx="122" cy="130" r="54" fill="${c}"/><circle cx="122" cy="130" r="40" fill="${a}"/><path d="M98 130c0-19 24-19 24 0 0-19 24-19 24 0 0 14-24 28-24 28s-24-14-24-28z" fill="#fff"/>`,
+  unhas: (c, a) => `<rect x="34" y="16" width="132" height="168" rx="16" fill="${a}"/><rect x="46" y="54" width="108" height="118" rx="10" fill="#fff"/>${[0, 1, 2, 3, 4, 5].map(i => { const x = 56 + (i % 3) * 32, y = 62 + (i > 2 ? 54 : 0); return `<path d="M${x} ${y + 46}V${y + 20}c0-26 24-26 24 0v26c0 6-24 6-24 0z" fill="${c}"/><rect x="${x + 5}" y="${y + 14}" width="4" height="24" rx="2" fill="${BRILHO}"/>`; }).join('')}<rect x="70" y="30" width="60" height="10" rx="5" fill="#fff"/>`,
+  cilios: (c, a) => `<rect x="18" y="38" width="164" height="124" rx="16" fill="${a}"/><rect x="30" y="66" width="140" height="84" rx="10" fill="#fff"/>${[64, 136].map(x => `<g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M${x - 26} 118q26 20 52 0"/>${[-24, -14, -4, 6, 16, 25].map(d => `<path d="M${x + d} ${126 - Math.abs(d) / 4}q${d / 6} -18 ${d / 2.4} -${36 - Math.abs(d) / 3}"/>`).join('')}</g>`).join('')}`,
+  anel: (c, a) => `<circle cx="100" cy="124" r="50" fill="none" stroke="${c}" stroke-width="15"/><path d="M64 102a43 43 0 0 1 40-21" fill="none" stroke="${BRILHO}" stroke-width="5" stroke-linecap="round"/><path d="M72 40l14-18h28l14 18-28 38z" fill="${a}"/><path d="M72 40h56l-28 38z" fill="${BRILHO}"/>`,
+  kit: (c, a) => `<rect x="18" y="30" width="164" height="146" rx="16" fill="${c}"/><rect x="30" y="42" width="140" height="122" rx="8" fill="#fff"/><rect x="40" y="72" width="34" height="84" rx="5" fill="#FFE3F1"/><circle cx="57" cy="128" r="11" fill="${a}"/><path d="M50 118q7-9 14 0z" fill="#4CA64C"/><rect x="84" y="92" width="34" height="64" rx="8" fill="${a}"/><rect x="92" y="74" width="18" height="20" rx="4" fill="${PRETO}"/><rect x="90" y="110" width="22" height="26" fill="#fff"/><rect x="128" y="62" width="32" height="94" rx="5" fill="#FFD45C"/><rect x="128" y="86" width="32" height="40" fill="${a}"/>`,
+  pincel: (c, a) => `<g transform="rotate(28 100 100)"><path d="M66 62c0-32 16-52 34-52s34 20 34 52l-12 26H78z" fill="${a}"/><rect x="80" y="84" width="40" height="28" rx="4" fill="#fff"/><path d="M84 110h32l-6 78a10 10 0 0 1-20 0z" fill="${c}"/><rect x="93" y="118" width="5" height="56" rx="2.5" fill="${BRILHO}"/></g>`,
+  sache: (c, a) => `<path d="M46 18h108l-5 8 5 8v132l-5 8 5 8H46l5-8-5-8V34l5-8z" fill="${c}"/><circle cx="100" cy="92" r="38" fill="#fff"/><path d="M78 92c0-32 44-32 44 0 0 20-12 30-22 30s-22-10-22-30z" fill="${a}"/><circle cx="91" cy="90" r="4" fill="#fff"/><circle cx="109" cy="90" r="4" fill="#fff"/><path d="M93 106q7 6 14 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="66" y="144" width="68" height="12" rx="6" fill="#fff"/>`,
 };
-const NOMES_FORMAS = { batom: 'Batom', gloss: 'Gloss', base: 'Base', rimel: 'Máscara de cílios', paleta: 'Paleta', blush: 'Blush', delineador: 'Delineador', splash: 'Body splash', perfume: 'Perfume', shampoo: 'Shampoo', pote: 'Pote de creme', oleo: 'Óleo', escova: 'Escova', bisnaga: 'Bisnaga', sabonete: 'Sabonete', bolsa: 'Bolsa', necessaire: 'Necessaire', presilha: 'Presilha', espelho: 'Espelho' };
+const NOMES_FORMAS = { batom: 'Batom', gloss: 'Gloss', base: 'Base', rimel: 'Máscara de cílios', paleta: 'Paleta', blush: 'Blush', delineador: 'Delineador', splash: 'Body splash', perfume: 'Perfume', shampoo: 'Shampoo', pote: 'Pote de creme', oleo: 'Óleo', escova: 'Escova', bisnaga: 'Bisnaga', sabonete: 'Sabonete', bolsa: 'Bolsa', necessaire: 'Necessaire', presilha: 'Presilha', espelho: 'Espelho', unhas: 'Unhas postiças', cilios: 'Cílios postiços', anel: 'Anel', kit: 'Kit', pincel: 'Pincel', sache: 'Sachê' };
 
 /** Desenho ou foto do produto. vista: 'frente', 'dupla' ou 'perto'. */
 function figura(p, { tom, vista = 'frente', alt = '' } = {}) {
@@ -39,50 +46,61 @@ function figura(p, { tom, vista = 'frente', alt = '' } = {}) {
 
 /* ---------- Categorias e produtos ---------- */
 const CATEGORIAS_EXEMPLO = [
-  { id: 'maquiagem', nome: 'Maquiagem', frase: 'Boca, olhos e pele', forma: 'batom', ativa: true },
-  { id: 'perfumes', nome: 'Perfumes e Body Splash', frase: 'Para chegar cheirosa', forma: 'perfume', ativa: true },
-  { id: 'cabelos', nome: 'Cabelos', frase: 'Lavar, tratar e pentear', forma: 'escova', ativa: true },
-  { id: 'corpo', nome: 'Corpo e Banho', frase: 'Pele macia todo dia', forma: 'bisnaga', ativa: true },
-  { id: 'bolsas', nome: 'Bolsas e Acessórios', frase: 'O toque final', forma: 'bolsa', ativa: true },
+  { id: 'maquiagem', nome: 'Maquiagem', frase: 'Boca, olhos e pele', forma: 'batom', foto: 'img/produtos/blush-max-love.jpg', ativa: true },
+  { id: 'skincare', nome: 'Skincare', frase: 'Limpar, tratar e iluminar', forma: 'sache', foto: 'img/loja/skincare.jpg', ativa: true },
+  { id: 'unhas', nome: 'Unhas e Cílios', frase: 'Pronta em minutos', forma: 'unhas', foto: 'img/loja/unhas.jpg', ativa: true },
+  { id: 'bolsas', nome: 'Bolsas e Acessórios', frase: 'O toque final', forma: 'bolsa', foto: 'img/loja/bolsas.jpg', ativa: true },
+  { id: 'corpo', nome: 'Corpo e Cabelo', frase: 'Pele macia e fios no lugar', forma: 'splash', foto: 'img/produtos/body-splash.jpg', ativa: true },
+  { id: 'presentes', nome: 'Kits e Presentes', frase: 'Para dar ou se dar', forma: 'kit', foto: 'img/loja/kits.jpg', ativa: true },
+];
+// Atalhos da página inicial, com as capas dos destaques do Instagram.
+const ATALHOS = [
+  ['Tudo por R$ 10', 'img/loja/dez.jpg', 'preco=10'], ['Bases', 'img/loja/bases.jpg', 'busca=base'],
+  ['Necessaires', 'img/loja/necessaire.jpg', 'busca=necessaire'], ['Bijuteria', 'img/loja/bijuteria.jpg', 'busca=bijuteria'],
 ];
 
-// [nome, categoria, forma, cor, apoio, descrição, detalhes, rótulo, variações [nome, centavos, estoque, tom], marcas]
-// marcas: D = destaque, N = novidade
+// [nome, categoria, forma, cor, apoio, descrição, detalhes, rótulo, variações [nome, centavos, estoque, tom], marcas, foto]
+// marcas: D = destaque, N = novidade, X = preço visto no Instagram (os outros são de exemplo)
+const F = 'img/produtos/', DOURADO = '#D9A93A';
 const PRODUTOS_EXEMPLO = [
-  ['Batom Cremoso Beijo Doce', 'maquiagem', 'batom', '#E5337E', PRETO, 'Batom de textura macia e cor cheia, que desliza fácil e deixa os lábios confortáveis.', ['Acabamento cremoso', 'Conteúdo: 3,5 g', 'Aplique direto ou com pincel'], 'Tom', [['Rosa Chiclete', 2990, 14, '#E5337E'], ['Vermelho Cereja', 2990, 9, '#B8102F'], ['Nude Caramelo', 2990, 2, '#B5715A'], ['Vinho da Noite', 2990, 0, '#6B1532']], 'D'],
-  ['Gloss Labial Brilha Muito', 'maquiagem', 'gloss', '#FF7DB8', PRETO, 'Gloss com brilho de vidro e leve toque de cor. Fica bem sozinho ou por cima do batom.', ['Aplicador macio', 'Conteúdo: 5 ml', 'Aroma de frutas vermelhas'], 'Tom', [['Rosa Bala', 2490, 11, '#FF7DB8'], ['Pêssego', 2490, 6, '#FF9E7A'], ['Cristal', 2490, 8, '#CFE9F5']], 'N'],
-  ['Base Líquida Pele de Festa', 'maquiagem', 'base', '#D9A47A', ROSA, 'Base de cobertura média e acabamento natural, fácil de espalhar com esponja, pincel ou dedos.', ['Cobertura média', 'Conteúdo: 30 ml', 'Vidro com válvula pump'], 'Tom', [['Claro 01', 5490, 5, '#F1CFB0'], ['Médio 02', 5490, 7, '#D9A47A'], ['Médio 03', 5490, 3, '#BD8253'], ['Escuro 04', 5490, 6, '#8A5633'], ['Escuro 05', 5490, 4, '#5B3520']], 'D'],
-  ['Máscara de Cílios Olhar Esticado', 'maquiagem', 'rimel', ROSA, PRETO, 'Escova fina que separa e alonga os cílios desde a raiz, sem formar grumos.', ['Efeito alongador', 'Conteúdo: 9 ml', 'Sai com água morna e sabonete facial'], 'Cor', [['Preto', 3690, 12, PRETO], ['Marrom', 3690, 3, '#5A3A2A']], ''],
-  ['Paleta de Sombras Fim de Tarde', 'maquiagem', 'paleta', PRETO, '#FF8A5B', 'Oito cores que vão do rosado ao terroso, com tons opacos e cintilantes.', ['8 cores: 5 opacas e 3 cintilantes', 'Espelho na tampa', 'Conteúdo: 9,6 g'], 'Versão', [['8 cores', 6990, 7]], 'DN'],
-  ['Blush Compacto Corei!', 'maquiagem', 'blush', '#F58BA8', ROSA, 'Blush em pó fino para dar cor de saúde ao rosto. Dá para construir em camadas.', ['Acabamento natural', 'Conteúdo: 5 g', 'Caixinha com espelho'], 'Tom', [['Rosinha', 3290, 8, '#F58BA8'], ['Pêssego Maduro', 3290, 1, '#F4936B'], ['Ameixa', 3290, 5, '#A34466']], ''],
-  ['Delineador Traço Certo', 'maquiagem', 'delineador', AZUL, PRETO, 'Caneta de ponta firme para traços finos ou grossos, com secagem rápida.', ['Ponta de feltro', 'Conteúdo: 1 ml', 'Guarde com a ponta para baixo'], 'Cor', [['Preto', 2790, 15, PRETO], ['Azul Elétrico', 2790, 4, '#1C5BE0']], ''],
-  ['Body Splash Nuvem de Algodão', 'perfumes', 'splash', '#8FD6F5', ROSA, 'Perfume leve para o corpo todo, com cheirinho de roupa limpa e flor branca.', ['Notas: algodão, flor branca e almíscar', 'Ideal para depois do banho'], 'Volume', [['100 ml', 3490, 10], ['200 ml', 5490, 6]], 'D'],
-  ['Body Splash Maracujá na Praia', 'perfumes', 'splash', '#FFC24B', '#FF6F61', 'Fragrância fresca e frutada, com jeito de férias.', ['Notas: maracujá, limão e coco', 'Ideal para dias quentes'], 'Volume', [['100 ml', 3490, 9], ['200 ml', 5490, 2]], 'N'],
-  ['Perfume Noite Rosa', 'perfumes', 'perfume', ROSA, PRETO, 'Perfume marcante, doce na medida, para quem gosta de ser notada quando chega.', ['Notas: rosa, baunilha e framboesa', 'Aplique no pescoço e nos pulsos'], 'Volume', [['30 ml', 7990, 5], ['50 ml', 11990, 4], ['100 ml', 17990, 2]], 'D'],
-  ['Perfume Domingo de Sol', 'perfumes', 'perfume', '#FFD45C', AZUL, 'Floral cítrico e alegre, bom para usar de dia e no trabalho.', ['Notas: laranjeira, tangerina e jasmim', 'Aplique no pescoço e nos pulsos'], 'Volume', [['30 ml', 7490, 6], ['50 ml', 10990, 3]], ''],
-  ['Body Splash Uva Gelada', 'perfumes', 'splash', '#A06BD6', PRETO, 'Frutado e refrescante, com lembrança de suco de uva bem gelado.', ['Notas: uva, menta e violeta', 'Ideal para depois do banho'], 'Volume', [['100 ml', 3490, 0], ['200 ml', 5490, 0]], ''],
-  ['Shampoo Cachos Soltos', 'cabelos', 'shampoo', AZUL, ROSA, 'Limpeza suave para cabelos ondulados, cacheados e crespos, sem pesar os fios.', ['Com óleo de coco', 'Uso diário'], 'Volume', [['300 ml', 2890, 13], ['500 ml', 4290, 5]], ''],
-  ['Máscara Capilar Banho de Brilho', 'cabelos', 'pote', ROSA, PRETO, 'Creme de tratamento para fios secos, com enxágue fácil e toque macio.', ['Deixe agir por 5 minutos', 'Use uma vez por semana'], 'Tamanho', [['250 g', 3490, 8], ['500 g', 5690, 3]], 'D'],
-  ['Óleo Finalizador Ponta Feliz', 'cabelos', 'oleo', '#F2A93B', PRETO, 'Poucas gotas para alinhar as pontas e controlar o frizz depois de secar.', ['Vidro com conta-gotas', 'Use 2 a 3 gotas nas pontas'], 'Volume', [['60 ml', 3990, 6]], 'N'],
-  ['Escova Desembaraça Fácil', 'cabelos', 'escova', '#FF7DB8', PRETO, 'Cerdas flexíveis que desembaraçam o cabelo seco ou molhado com menos puxões.', ['Cerdas flexíveis', 'Lave com água e sabão neutro'], 'Cor', [['Rosa', 2590, 10, '#FF7DB8'], ['Azul', 2590, 4, AZUL], ['Preta', 2590, 0, PRETO]], ''],
-  ['Hidratante Corporal Pele de Pêssego', 'corpo', 'bisnaga', '#FFB08A', ROSA, 'Loção leve que some rápido na pele e deixa um perfume suave de pêssego.', ['Absorção rápida', 'Use depois do banho'], 'Volume', [['200 ml', 2990, 12], ['400 ml', 4690, 7]], 'D'],
-  ['Esfoliante Corporal Açúcar e Coco', 'corpo', 'pote', '#F3E3C8', ROSA, 'Grãos de açúcar que removem a aspereza de cotovelos, joelhos e pernas.', ['Use até duas vezes por semana', 'Não aplique no rosto'], 'Tamanho', [['240 g', 3890, 9]], 'N'],
-  ['Kit Sabonete em Barra Flor do Campo', 'corpo', 'sabonete', '#FF9CC8', AZUL, 'Três sabonetes perfumados de espuma cremosa. Também fica bonito de presente.', ['Kit com 3 unidades de 90 g', 'Embalados um a um'], 'Aroma', [['Lavanda', 2190, 10, '#B79BE0'], ['Rosas', 2190, 3, '#FF9CC8']], ''],
-  ['Creme para Mãos Toque de Seda', 'corpo', 'bisnaga', '#BFE7F9', PRETO, 'Creme de bolsa para mãos ressecadas, sem sensação grudenta.', ['Cabe na bolsa', 'Reaplique quando precisar'], 'Tamanho', [['60 g', 1690, 0]], ''],
-  ['Bolsa Tiracolo Passeio', 'bolsas', 'bolsa', ROSA, PRETO, 'Bolsa pequena com alça regulável, para levar só o que importa.', ['Material sintético', '22 x 15 x 7 cm', 'Bolso interno'], 'Cor', [['Rosa Choque', 12990, 4, ROSA], ['Preta', 12990, 5, PRETO], ['Azul-céu', 12990, 1, AZUL]], 'DN'],
-  ['Necessaire Cabe Tudo', 'bolsas', 'necessaire', AZUL, ROSA, 'Necessaire com forro lavável para organizar a maquiagem em casa ou na viagem.', ['Forro lavável', 'P 16 cm, M 20 cm, G 25 cm'], 'Tamanho', [['P', 3490, 8], ['M', 4490, 6], ['G', 5490, 2]], ''],
-  ['Presilha Rabo de Cavalo', 'bolsas', 'presilha', ROSA, PRETO, 'Presilha firme que segura o rabo de cavalo alto o dia inteiro, igual ao da nossa logo.', ['Acetato resistente', '9 cm'], 'Cor', [['Rosa', 1490, 20, ROSA], ['Preta', 1490, 16, PRETO], ['Azul', 1490, 7, AZUL]], ''],
-  ['Espelho de Bolsa Retoque', 'bolsas', 'espelho', ROSA, AZUL, 'Espelho duplo e fininho para retocar o batom em qualquer lugar.', ['Uma face normal e uma com aumento', '7 cm de diâmetro'], 'Cor', [['Rosa', 1990, 9, ROSA], ['Azul', 1990, 3, AZUL]], 'N'],
+  ['Blush Matte Max Love', 'maquiagem', 'blush', '#E58A8A', PRETO, 'Blush compacto de acabamento matte, com tampa transparente para achar a cor na hora.', ['Marca: Max Love', 'Acabamento matte', 'Embalagem compacta'], 'Tom', [['Rosa', 1990, 14, '#E08A90'], ['Malva', 1990, 9, '#8E5F66'], ['Pêssego', 1990, 2, '#E3A184'], ['Coral', 1990, 0, '#E4736B']], 'D', F + 'blush-max-love.jpg'],
+  ['Corretivo Líquido Vegano Max Love', 'maquiagem', 'gloss', '#C99A6E', PRETO, 'Corretivo líquido vegano, com vários tons para acertar o da sua pele.', ['Marca: Max Love', 'Efeito matte e longa duração', 'Secagem rápida, oil free'], 'Tom', [['Claro', 1990, 11, '#E6C29C'], ['Médio', 1990, 6, '#C08A5C'], ['Escuro', 1990, 8, '#6E4528']], 'D', F + 'corretivo-vegano.jpg'],
+  ['Base Líquida Coração', 'maquiagem', 'base', '#C68F5F', '#F4B9C4', 'A base do frasco rosa com coração na frente, em quatro tons.', ['Textura líquida', 'Tons 06, 08, 09 e 12'], 'Tom', [['06', 3990, 5, '#D9AE78'], ['08', 3990, 7, '#D6A56A'], ['09', 3990, 3, '#B98150'], ['12', 3990, 6, '#A9713F']], 'DN', F + 'base-coracao.jpg'],
+  ['Base em Bastão Ruby Rose', 'maquiagem', 'batom', '#D9A47A', '#F4B9C4', 'Um bastão que serve de base, corretivo e contorno. Prático para levar na bolsa.', ['Marca: Ruby Rose', '3 em 1: base, corretivo e contorno', 'Formato bastão'], 'Tom', [['Claro', 2990, 12, '#EBC6A0'], ['Médio', 2990, 6, '#C98F62'], ['Escuro', 2990, 3, '#7B4B2C']], 'D', F + 'base-bastao.jpg'],
+  ['Paleta de Sombras Febella', 'maquiagem', 'paleta', PRETO, '#FF8A5B', 'Tons quentes, rosados e um toque de glitter para ir do dia à festa.', ['Marca: Febella', 'Cores opacas e com brilho', 'Tampa transparente'], 'Versão', [['Única', 3990, 7]], 'DN', F + 'paleta-febella.jpg'],
+  ['Pó Iluminador e Bronzeador Max Love', 'maquiagem', 'blush', '#C98F4E', PRETO, 'Iluminador e bronzeador juntos, com espelho para retocar onde estiver.', ['Marca: Max Love', 'Conteúdo: 11 g', 'Com espelho'], 'Versão', [['Única', 2990, 8]], '', F + 'po-bronzeador.jpg'],
+  ['Pó Iluminador Mil Folhas', 'maquiagem', 'blush', '#E2BE93', PRETO, 'Pó compacto que dá um ponto de luz no rosto.', ['Linha: Mil Folhas', 'Embalagem compacta'], 'Tom', [['Champanhe', 1990, 15, '#E3C9A6'], ['Dourado', 1990, 4, '#D7A877']], '', F + 'po-mil-folhas.jpg'],
+  ['Matte Blush Yusa', 'maquiagem', 'blush', '#F06A8A', '#E9E9E9', 'Blush mosaico: vários tons na mesma peça, para usar juntos ou separados.', ['Marca: Yusa', 'Acabamento matte', 'Mosaico de cores'], 'Tom', [['Rosa', 2490, 10, '#F0628A'], ['Bronze', 2490, 6, '#B9805F']], 'D', F + 'blush-yusa.jpg'],
+  ['Fixador de Maquiagem Ruby Rose', 'maquiagem', 'splash', PRETO, '#E59A6B', 'Borrife no fim para a make durar mais.', ['Marca: Ruby Rose', 'Em spray'], 'Versão', [['Única', 2990, 9]], 'D', F + 'fixador-ruby-rose.jpg'],
+  ['Bruma Iluminadora Gold Phállebeauty', 'skincare', 'splash', '#F7D9A8', '#FF7DB8', 'Bruma em spray que ilumina, hidrata e tonifica a pele.', ['Marca: Phállebeauty', 'Ilumina, hidrata e tonifica', 'Em spray'], 'Versão', [['Única', 3490, 8]], 'D', F + 'bruma-gold.jpg'],
+  ['Máscara Facial em Sachê', 'skincare', 'sache', DOURADO, PRETO, 'Um momento de cuidado em casa. Leve mais de uma para variar.', ['Em sachê', 'Siga o tempo de uso da embalagem'], 'Tipo', [['Gold', 1000, 16, DOURADO], ['Pepino', 1000, 13, '#2E9E57']], '', F + 'mascara-facial.jpg'],
+  ['Mousse de Limpeza Beautyloo', 'skincare', 'splash', '#7A5BD0', '#CFEDFB', 'Mousse para limpar o rosto, com escovinha de silicone na própria tampa.', ['Mousse Beautyloo', 'Escovinha na tampa'], 'Versão', [['Única', 3490, 6]], 'DN', F + 'mousse.jpg'],
+  ['Cílios Postiços Sabrina Sato', 'unhas', 'cilios', PRETO, '#E3B878', 'Par de cílios para dar volume ao olhar em poucos minutos.', ['Linha: Sabrina Sato', 'Contém 1 par', 'Dá para usar mais de uma vez, com cuidado'], 'Versão', [['Única', 1000, 13]], 'D', F + 'cilios.jpg'],
+  ['Gloss Labial Volumoso', 'maquiagem', 'gloss', '#E3262E', PRETO, 'Gloss com brilho e efeito de lábios mais cheios.', ['Efeito volumoso', 'Com aplicador'], 'Versão', [['Única', 1990, 8]], 'N', F + 'gloss.jpg'],
+  ['Pincel de Rosto', 'maquiagem', 'pincel', DOURADO, '#F6DCC4', 'Pincel macio para espalhar pó, blush e iluminador.', ['Cerdas macias', 'Para pó e blush'], 'Versão', [['Único', 2490, 6]], '', F + 'pincel.jpg'],
+  ['Máscara de Cílios', 'maquiagem', 'rimel', DOURADO, PRETO, 'Máscara preta para dar volume e definir os cílios.', ['Cor preta', 'Efeito volume'], 'Cor', [['Preta', 2490, 10, PRETO]], '', F + 'mascara-cilios.jpg'],
+  ['Unhas Postiças', 'unhas', 'unhas', '#F58BB4', ROSA, 'Unhas prontas para colar. Escolha o modelo e saia de mão feita.', ['Vários modelos', 'Prontas para aplicar'], 'Modelo', [['Rosa', 1990, 12, '#F58BB4'], ['Preta', 1990, 7, PRETO], ['Holográfica', 1990, 4, '#B9C6E8']], 'DN', F + 'unhas.jpg'],
+  ['Lápis de Olho', 'maquiagem', 'delineador', '#4A4A4A', PRETO, 'Lápis para contornar ou esfumar o olhar.', ['Cor preta', 'Dá para apontar'], 'Cor', [['Preto', 1000, 19, PRETO]], '', F + 'lapis.jpg'],
+  ['Kit Skincare Frutas', 'presentes', 'kit', '#F58BC0', '#D81E4A', 'Quatro produtos de cuidado para o rosto em uma caixa pronta para presente.', ['Kit com 4 itens', 'Tema de frutas', 'Já vem na caixa'], 'Versão', [['Único', 4500, 5]], 'DX', F + 'kit-frutas.jpg'],
+  ['Vale-presente Cheguei!', 'presentes', 'kit', ROSA, PRETO, 'Para presentear sem errar: quem ganha escolhe qualquer produto da loja.', ['Vale para qualquer produto', 'Na loja, você escolhe o valor'], 'Valor', [['R$ 30', 3000, 20], ['R$ 60', 6000, 20], ['R$ 100', 10000, 20]], 'DX', F + 'vale-presente.jpg'],
+  ['Bolsa Matelassê', 'bolsas', 'bolsa', PRETO, DOURADO, 'Bolsa pequena de matelassê com fecho dourado, para usar de dia ou à noite.', ['Matelassê', 'Fecho dourado'], 'Cor', [['Preta', 11990, 4, PRETO], ['Caramelo', 11990, 5, '#9A5A3A'], ['Nude', 11990, 1, '#C9AE95']], 'D', F + 'bolsa-matelasse.jpg'],
+  ['Necessaire', 'bolsas', 'necessaire', '#F3A6D0', ROSA, 'Para organizar a make em casa, na bolsa ou na viagem.', ['Fecho com zíper', 'Vários modelos'], 'Modelo', [['Holográfica', 3490, 8, '#E7B9E6'], ['Estampada', 3490, 6, '#3A4C9A'], ['Com pompom', 3490, 2, '#FF7DB8']], 'D', F + 'necessaire.jpg'],
+  ['Anel', 'bolsas', 'anel', DOURADO, '#CFEDFB', 'Bijuteria para usar sozinha ou combinar com outros anéis.', ['Bijuteria', 'Modelos variados na loja'], 'Cor', [['Dourado', 1500, 20, DOURADO], ['Prateado', 1500, 16, '#B8BDC4']], 'X', F + 'anel.jpg'],
+  ['Bolsa Transversal', 'bolsas', 'bolsa', '#F4A9BE', PRETO, 'Bolsa pequena de alça comprida, do tamanho certo para o essencial.', ['Alça transversal', 'Tamanho pequeno'], 'Cor', [['Rosa', 9990, 9, '#F4A9BE'], ['Prata', 9990, 3, '#B8BDC4'], ['Azul-petróleo', 9990, 4, '#17657A']], '', F + 'bolsa-rosa.jpg'],
+  ['Sérum Facial', 'skincare', 'oleo', '#F2A93B', PRETO, 'Poucas gotas antes do hidratante, na rotina do dia ou da noite.', ['Frasco com conta-gotas', 'Teste antes em uma área pequena'], 'Versão', [['Única', 2990, 9]], 'N', F + 'serum.jpg'],
+  ['Body Splash', 'corpo', 'splash', '#FF9FC4', ROSA, 'Perfume leve para o corpo todo, bom para depois do banho.', ['Fragrância leve', 'Em spray'], 'Versão', [['Única', 2990, 10]], '', F + 'body-splash.jpg'],
+  ['Creme Corporal', 'corpo', 'bisnaga', '#FFB08A', ROSA, 'Hidratação para o dia a dia, com perfume suave.', ['Use depois do banho'], 'Versão', [['Única', 2490, 12]], '', F + 'creme-corporal.jpg'],
+  ['Óleo Capilar', 'corpo', 'oleo', '#B5561F', PRETO, 'Para finalizar e alinhar as pontas depois de secar.', ['Use poucas gotas nas pontas'], 'Versão', [['Única', 2990, 6]], '', F + 'oleo.jpg'],
 ];
 
-// Desconto de exemplo, em %. O preço cheio aparece riscado.
-const OFERTAS_EXEMPLO = { p03: 10, p04: 20, p06: 15, p08: 10, p13: 20, p17: 25, p22: 15, p23: 10 };
+// Os produtos em promoção vêm do Instagram (bolsas e base em bastão). A porcentagem é de exemplo.
+const OFERTAS_EXEMPLO = { p04: 20, p21: 15, p24: 20 };
 
 const LOJA_EXEMPLO = {
   freteGratis: 14900, pix: 5, parcelas: 3, // condições de exemplo, a dona define no painel
   rua: 'Rua São João, 118', cidade: 'Monte Azul Paulista', uf: 'SP', telefone: '(17) 99187-9730', instagram: '@cheguei.loja',
   horario: 'Horário a confirmar com a loja',
-  sobre: 'Tem maquiagem, perfume, produto para cabelo, corpo e banho, bolsa e acessório, tudo na prateleira para você ver de perto.',
+  sobre: 'A loja nasceu em 2020 e ganhou um espaço novo em julho de 2025. Tem maquiagem, skincare, unhas, bolsas e bijuteria para você ver de perto.',
 };
 
 const CONTAS_DEMO = {
@@ -92,10 +110,10 @@ const CONTAS_DEMO = {
 
 async function criarEstadoInicial() {
   const agora = Date.now(), H = 3600000;
-  const produtos = PRODUTOS_EXEMPLO.map(([nome, cat, forma, cor, apoio, desc, detalhes, rotulo, vars, marcas], i) => ({
-    id: 'p' + String(i + 1).padStart(2, '0'), nome, cat, forma, cor, apoio, foto: '', desc, detalhes, rotulo,
+  const produtos = PRODUTOS_EXEMPLO.map(([nome, cat, forma, cor, apoio, desc, detalhes, rotulo, vars, marcas, foto = ''], i) => ({
+    id: 'p' + String(i + 1).padStart(2, '0'), nome, cat, forma, cor, apoio, foto, desc, detalhes, rotulo,
     vars: vars.map(([n, preco, fisico, tom], j) => ({ id: 'v' + (j + 1), nome: n, preco, fisico, reservado: 0, tom: tom || '' })),
-    off: OFERTAS_EXEMPLO['p' + String(i + 1).padStart(2, '0')] || 0, destaque: marcas.includes('D'), novo: marcas.includes('N'), ativo: true,
+    off: OFERTAS_EXEMPLO['p' + String(i + 1).padStart(2, '0')] || 0, destaque: marcas.includes('D'), novo: marcas.includes('N'), exemplo: !marcas.includes('X'), ativo: true,
   }));
   const end = (cep, rua, numero, bairro, cidade, uf) => ({ cep, rua, numero, complemento: '', bairro, cidade, uf });
   const casaAna = end('14730-000', 'Rua das Acácias', '45', 'Centro', 'Monte Azul Paulista', 'SP');
@@ -127,7 +145,7 @@ async function criarEstadoInicial() {
     pedido(1001, 200, 'entregue', '', gente('Gabriela', 6), end('30000-000', 'Rua das Hortênsias', '230', 'Centro', 'Belo Horizonte', 'MG'), 'expressa', [['p21', 'v2', 1], ['p02', 'v1', 1]], 'EXEMPLO1001BR'),
   ];
   return {
-    versao: 2, categorias: structuredClone(CATEGORIAS_EXEMPLO), produtos, pedidos, usuarios, loja: { ...LOJA_EXEMPLO },
+    versao: 4, categorias: structuredClone(CATEGORIAS_EXEMPLO), produtos, pedidos, usuarios, loja: { ...LOJA_EXEMPLO },
     movimentos: [], sacola: [], favoritos: { visitante: [], ana: ['p10', 'p21'] }, proximo: 1007,
     // Vendas inventadas dos últimos 6 dias, só para o gráfico não começar vazio.
     vendasExemplo: Object.fromEntries([21480, 38970, 17960, 45350, 60920, 33440].map((v, i) => [diaDe(agora - (6 - i) * 24 * H), v])),

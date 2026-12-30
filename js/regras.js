@@ -21,7 +21,7 @@ function lerPreco(t) {
 
 /* ---------- Armazenamento ---------- */
 function lerEstado() {
-  try { const e = JSON.parse(localStorage.getItem(CHAVE)); return e && e.versao === 2 ? e : null; } catch { return null; }
+  try { const e = JSON.parse(localStorage.getItem(CHAVE)); return e && e.versao === 4 ? e : null; } catch { return null; }
 }
 function gravar() {
   try { localStorage.setItem(CHAVE, JSON.stringify(E)); return true; } catch { return false; }
@@ -96,13 +96,13 @@ const noPix = c => c - Math.round(c * E.loja.pix / 100);
 const parcelado = c => { const n = Math.min(E.loja.parcelas, Math.floor(c / 1000)); return n > 1 ? `${n}x de ${reais(Math.ceil(c / n))} sem juros` : ''; };
 const POUCO = 3;
 
-const FAIXAS = [['1', 'Até R$ 30', 0, 3000], ['2', 'R$ 30 a R$ 60', 3001, 6000], ['3', 'R$ 60 a R$ 100', 6001, 10000], ['4', 'Acima de R$ 100', 10001, Infinity]];
+const FAIXAS = [['10', 'Por R$ 10', 1000, 1000], ['1', 'Até R$ 30', 0, 3000], ['2', 'R$ 30 a R$ 60', 3001, 6000], ['3', 'R$ 60 a R$ 100', 6001, 10000], ['4', 'Acima de R$ 100', 10001, Infinity]];
 const ORDENS = [['destaques', 'Destaques'], ['novidades', 'Novidades'], ['menor', 'Menor preço'], ['maior', 'Maior preço'], ['desconto', 'Maior desconto'], ['nome', 'Nome, de A a Z']];
 function buscar({ busca = '', cat = '', preco = '', ordem = 'destaques', oferta = '', estoque = '' }) {
   const palavras = semAcento(busca).split(/\s+/).filter(Boolean), f = FAIXAS.find(x => x[0] === preco);
   const cmp = { destaques: (a, b) => b.destaque - a.destaque, novidades: (a, b) => b.novo - a.novo, menor: (a, b) => menorPreco(a) - menorPreco(b), desconto: (a, b) => (b.off || 0) - (a.off || 0), maior: (a, b) => menorPreco(b) - menorPreco(a), nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') }[ordem] || (() => 0);
   const noNome = p => palavras.every(w => semAcento(p.nome).includes(w)); // quem tem a palavra no nome vem antes
-  return vitrine().filter(p => (!cat || p.cat === cat) && (!oferta || p.off) && (!estoque || livreTotal(p)) && (!f || p.vars.some(v => valor(p, v) >= f[2] && valor(p, v) <= f[3]))
+  return vitrine().filter(p => (!cat || p.cat === cat) && (!oferta || p.off || menorPreco(p) === 1000) && (!estoque || livreTotal(p)) && (!f || p.vars.some(v => valor(p, v) >= f[2] && valor(p, v) <= f[3]))
     && palavras.every(w => semAcento([p.nome, p.desc, categoria(p.cat).nome, ...p.vars.map(v => v.nome)].join(' ')).includes(w)))
     .sort((a, b) => (palavras.length && ordem === 'destaques' ? noNome(b) - noNome(a) : 0) || (['destaques', 'novidades'].includes(ordem) ? !livreTotal(a) - !livreTotal(b) : 0) || cmp(a, b));
 }
